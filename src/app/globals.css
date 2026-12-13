@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
+/* 設計色票：亮色 / 暗色各自挑選 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --canvas: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #f4f3ef;
+  --line: #e6e4de;
+  --ink: #17171b;
+  --muted: #66656d;
+  --faint: #8f8e96;
+  --accent: #2f5fd0;
+  --up: #d63a3c;
+  --down: #0d8a3e;
+  --shadow: 0 1px 2px rgb(20 20 25 / 0.04), 0 10px 30px -16px rgb(20 20 25 / 0.14);
+  --glow: rgb(47 95 208 / 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --canvas: #0b0c0f;
+    --surface: #14161b;
+    --surface-2: #1b1e24;
+    --line: #272a31;
+    --ink: #ececf0;
+    --muted: #a0a2ab;
+    --faint: #757883;
+    --accent: #7398ff;
+    --up: #ff6b6b;
+    --down: #34c472;
+    --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -18px rgb(0 0 0 / 0.6);
+    --glow: rgb(115 152 255 / 0.10);
   }
 }
 
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 480px at 15% -10%, var(--glow), transparent 70%),
+    var(--canvas);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface p-6;
+  box-shadow: var(--shadow);
+}
+
+@utility section-title {
+  @apply text-lg font-semibold tracking-tight text-ink;
+}
+
+@utility skeleton {
+  @apply animate-pulse rounded-lg bg-surface-2;
+}
+
+@utility disclosure {
+  @apply inline-flex cursor-pointer list-none items-center gap-1.5 text-sm text-muted transition-colors select-none hover:text-ink;
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 150ms;
+  }
+  details[open] > &::before {
+    transform: rotate(45deg);
+  }
+}
+
+@utility data-table {
+  @apply w-full text-sm tabular-nums;
+  & thead {
+    @apply sticky top-0 bg-surface text-left text-xs text-muted;
+  }
+  & th {
+    @apply py-2 font-medium;
+  }
+  & td {
+    @apply py-1.5;
+  }
+  & tbody tr {
+    @apply border-t border-line transition-colors hover:bg-surface-2;
+  }
 }
